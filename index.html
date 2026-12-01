@@ -450,7 +450,7 @@ footer{padding-block:clamp(24px,3vw,40px) 40px}
     <div class="wrap">
       <div class="hero-top">
         <span class="label">Our studio · Inventors, Designers, Engineers</span>
-        <span class="avail"><span class="dot"></span><span id="sm">San Marino, CA</span></span>
+        <span class="avail"><span class="dot"></span><span id="sm">Los Angeles, CA</span></span>
       </div>
       <ul class="stack" aria-label="What we make">
         <li><span class="word">App</span><span class="note"><span class="label">01</span>Tools for creative studios, and products we run ourselves.</span></li>
@@ -883,11 +883,11 @@ footer{padding-block:clamp(24px,3vw,40px) 40px}
       <div><div class="phases" aria-label="Phase ${p.phase+1} of 5">${PHASES.map((_,i)=>`<span class="${i<p.phase?'done':i===p.phase?'cur':''}"></span>`).join('')}</div><div class="phase-name">Now: ${p.label||PHASES[p.phase]}</div></div>
     </li>`).join('');
 
-  // date + temperature (San Marino, CA)
+  // date + temperature (Los Angeles, CA)
   const sm=document.getElementById('sm');
   let smTemp='';
-  const smRender=()=>{sm.textContent='San Marino, CA · '+new Date().toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',year:'numeric'})+(smTemp?' · '+smTemp:'')};
-  const smWeather=()=>{try{fetch('https://api.open-meteo.com/v1/forecast?latitude=34.1214&longitude=-118.1065&current=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles').then(r=>r.json()).then(d=>{const t=d&&d.current&&d.current.temperature_2m;if(typeof t==='number'){smTemp=Math.round(t)+'°F';smRender()}}).catch(()=>{})}catch(e){}};
+  const smRender=()=>{sm.textContent='Los Angeles, CA · '+new Date().toLocaleDateString('en-US',{timeZone:'America/Los_Angeles',weekday:'long',month:'long',day:'numeric',year:'numeric'})+(smTemp?' · '+smTemp:'')};
+  const smWeather=()=>{try{fetch('https://api.open-meteo.com/v1/forecast?latitude=34.0522&longitude=-118.2437&current=temperature_2m&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles').then(r=>r.json()).then(d=>{const t=d&&d.current&&d.current.temperature_2m;if(typeof t==='number'){smTemp=Math.round(t)+'°F';smRender()}}).catch(()=>{})}catch(e){}};
   smRender();smWeather();
   setInterval(smRender,60000);setInterval(smWeather,1800000);
 
